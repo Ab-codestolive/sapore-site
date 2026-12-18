@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#1a1814"/>
+  <title>Sapore — Italian Restaurant · Addis Ababa</title>
+  <meta name="description" content="Sapore Restaurant — authentic Italian cuisine in the heart of Bole, Addis Ababa. Homemade pasta, pizza, and Italian comfort food on Zimbabwe Street."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f2ec;
+      color: #1a1814;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; }
+
+    /* ── Typography ── */
+    .serif     { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .f300      { font-weight: 300; }
+    .f400      { font-weight: 400; }
+    .italic    { font-style: italic; }
+    .caps      { font-family: 'Inter', sans-serif; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 400; }
+    .caps-sm   { font-family: 'Inter', sans-serif; font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 300; }
+
+    /* ── Reveal on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+    }
+    .reveal.v { opacity: 1; transform: none; }
+    .reveal.v.d1 { transition-delay: 60ms; }
+    .reveal.v.d2 { transition-delay: 110ms; }
+    .reveal.v.d3 { transition-delay: 150ms; }
+
+    /* ══════════════════════════════════════
+       NAV  — like OF: fixed, transparent, becomes white on scroll
+    ══════════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: background-color 250ms var(--ease-out), padding 250ms var(--ease-out), border-color 250ms var(--ease-out);
+    }
+    #nav.solid {
+      background: #f5f2ec;
+      padding: 1.2rem 3rem;
+      border-bottom-color: rgba(26,24,20,.1);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300; letter-spacing: .12em;
+      color: #fff; transition: color 250ms var(--ease-out);
+    }
+    #nav.solid .nav-logo { color: #1a1814; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255,255,255,.8); transition: color 160ms var(--ease-out);
+    }
+    #nav.solid .nav-links a { color: rgba(26,24,20,.6); }
+    .nav-reserve {
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.5); color: #fff;
+      padding: .55rem 1.4rem;
+      user-select: none; touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    #nav.solid .nav-reserve { border-color: rgba(26,24,20,.3); color: #1a1814; }
+    .nav-reserve:active { transform: scale(0.97); }
+    .nav-mob {
+      display: none; cursor: pointer; flex-direction: column; gap: 5px;
+      touch-action: manipulation; user-select: none;
+      transition: transform 160ms var(--ease-out);
+    }
+    .nav-mob:active { transform: scale(0.94); }
+    .nav-mob span { display: block; width: 22px; height: 1px; background: #fff; transition: background-color 250ms var(--ease-out), transform 220ms var(--ease-out), opacity 180ms var(--ease-out); }
+    #nav.solid .nav-mob span { background: #1a1814; }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: #fff; }
+      #nav.solid .nav-links a:hover { color: #1a1814; }
+      .nav-reserve:hover { background: #fff; color: #1a1814; }
+      #nav.solid .nav-reserve:hover { background: #1a1814; color: #f5f2ec; }
+    }
+
+    /* ══════════════════════════════════════
+       HERO — fullscreen facade photo, centered text
+    ══════════════════════════════════════ */
+    #hero {
+      position: relative; width: 100%; height: 100vh; height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,.2) 50%, rgba(0,0,0,.55) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center; color: #fff; padding: 0 1.5rem;
+    }
+    .hero-eyebrow {
+      font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(14px);
+      animation: up 650ms var(--ease-out) 200ms forwards;
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 300; line-height: .92; letter-spacing: .04em;
+      opacity: 0; transform: translateY(18px);
+      animation: up 750ms var(--ease-out) 320ms forwards;
+    }
+    .hero-h1 em { font-style: italic; }
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      opacity: 0; transform: translateY(12px);
+      animation: up 650ms var(--ease-out) 480ms forwards;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .6rem;
+      color: rgba(255,255,255,.5);
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      opacity: 0; animation: fadeIn 600ms var(--ease-out) 900ms forwards;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 42px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,.5));
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ══════════════════════════════════════
+       INTRO — white text block like OF
+    ══════════════════════════════════════ */
+    #intro {
+      background: #1a1814;
+      padding: 8rem 3rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .intro-inner {
+      max-width: 720px; text-align: center; color: #f5f2ec;
+    }
+    .intro-eyebrow {
+      font-size: .65rem; letter-spacing: .28em; text-transform: uppercase;
+      color: rgba(245,242,236,.4); margin-bottom: 2rem;
+    }
+    .intro-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300; font-style: italic; line-height: 1.45;
+      color: #f5f2ec;
+    }
+    .intro-rule { width: 40px; height: 1px; background: rgba(245,242,236,.25); margin: 2.5rem auto; }
+    .intro-body {
+      font-size: .9rem; line-height: 1.9; color: rgba(245,242,236,.55);
+      font-weight: 300; letter-spacing: .02em;
+    }
+
+    /* ══════════════════════════════════════
+       PHOTO ESSAY — alternating full panels (OF style)
+    ══════════════════════════════════════ */
+    .panel {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+    }
+    .panel.reverse { direction: rtl; }
+    .panel.reverse > * { direction: ltr; }
+    .panel-img { width: 100%; height: 100%; min-height: 70vh; overflow: hidden; }
+    .panel-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms var(--ease-out); }
+    .panel-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 5rem;
+      background: #f5f2ec;
+    }
+    .panel.dark .panel-text { background: #1a1814; color: #f5f2ec; }
+    .panel-label {
+      font-size: .62rem; letter-spacing: .25em; text-transform: uppercase;
+      color: #9c9080; margin-bottom: 2.2rem;
+    }
+    .panel.dark .panel-label { color: rgba(245,242,236,.35); }
+    .panel-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300; line-height: 1.15; margin-bottom: 1.8rem;
+    }
+    .panel-h2 em { font-style: italic; }
+    .panel-body {
+      font-size: .9rem; line-height: 1.85; color: #6b6560; font-weight: 300;
+      max-width: 380px;
+    }
+    .panel.dark .panel-body { color: rgba(245,242,236,.5); }
+    .panel-link {
+      display: inline-flex; align-items: center; gap: .7rem; margin-top: 2.5rem;
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      color: #1a1814; border-bottom: 1px solid rgba(26,24,20,.25);
+      padding-bottom: .3rem; width: fit-content;
+      touch-action: manipulation; user-select: none;
+      transition: gap 200ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .panel.dark .panel-link { color: #f5f2ec; border-color: rgba(245,242,236,.25); }
+    .panel-link:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .panel-img:hover img { transform: scale(1.03); }
+      .panel-link:hover { gap: 1.2rem; }
+    }
+
+    /* ══════════════════════════════════════
+       FULL-BLEED CINEMATIC — like OF mid-page
+    ══════════════════════════════════════ */
+    .cinematic {
+      position: relative; width: 100%; height: 80vh; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cinematic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cinematic-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.45);
+    }
+    .cinematic-text {
+      position: relative; z-index: 1; text-align: center; color: #fff; padding: 2rem;
+    }
+    .cinematic-text .caps { color: rgba(255,255,255,.6); margin-bottom: 1.2rem; display: block; }
+    .cinematic-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300; font-style: italic; line-height: 1.1;
+    }
+
+    /* ══════════════════════════════════════
+       MENU — sparse, editorial like OF
+    ══════════════════════════════════════ */
+    #menu { background: #f5f2ec; padding: 8rem 3rem; }
+    .menu-header { text-align: center; margin-bottom: 5rem; }
+    .menu-header .caps { color: #9c9080; display: block; margin-bottom: 1.2rem; }
+    .menu-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300; letter-spacing: .03em;
+    }
+    .menu-h2 em { font-style: italic; }
+    .menu-rule { width: 35px; height: 1px; background: rgba(26,24,20,.2); margin: 2rem auto 0; }
+
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0;
+      border-bottom: 1px solid rgba(26,24,20,.12);
+      margin-bottom: 4rem;
+    }
+    .mtab {
+      font-size: .63rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: .9rem 2rem; cursor: pointer; border: none; background: none;
+      color: rgba(26,24,20,.4); position: relative;
+      user-select: none; touch-action: manipulation;
+      transition: color 180ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .mtab::after {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 1px; background: #1a1814;
+      transform: scaleX(0); transition: transform 220ms var(--ease-out);
+    }
+    .mtab.on { color: #1a1814; }
+    .mtab.on::after { transform: scaleX(1); }
+    .mtab:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .mtab:hover { color: #1a1814; }
+    }
+
+    .mpanel { display: none; max-width: 820px; margin: 0 auto; }
+    .mpanel.on {
+      display: block;
+      animation: panelEnter 240ms var(--ease-out) both;
+    }
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .mitem {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 1rem; padding: 1.8rem 0;
+      border-bottom: 1px solid rgba(26,24,20,.08);
+      align-items: baseline;
+    }
+    .mitem:last-child { border-bottom: none; }
+    .mi-left {}
+    .mi-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 400; margin-bottom: .35rem;
+    }
+    .mi-name em { font-style: italic; font-weight: 300; }
+    .mi-desc { font-size: .83rem; color: #9c9080; font-weight: 300; line-height: 1.55; }
+    .mi-tag {
+      display: inline-block; margin-top: .5rem;
+      font-size: .58rem; letter-spacing: .14em; text-transform: uppercase;
+      color: #9c9080; border: 1px solid rgba(26,24,20,.15);
+      padding: .15rem .55rem;
+    }
+    .mi-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 300; color: #9c9080; white-space: nowrap;
+    }
+
+    /* ══════════════════════════════════════
+       GALLERY GRID — 3-col like OF
+    ══════════════════════════════════════ */
+    #gallery { background: #1a1814; padding: 6rem 0 0; }
+    .gallery-header { text-align: center; color: #f5f2ec; padding: 0 2rem 4rem; }
+    .gallery-header .caps { color: rgba(245,242,236,.35); display: block; margin-bottom: 1rem; }
+    .gallery-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; font-style: italic;
+      color: #f5f2ec;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .g-cell {
+      overflow: hidden; cursor: pointer;
+      aspect-ratio: 4/5;
+      padding: 0; border: none; background: #111009;
+      touch-action: manipulation;
+    }
+    .g-cell.tall { aspect-ratio: 3/5; grid-row: span 2; }
+    .g-cell.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .g-cell img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 420ms var(--ease-out), filter 280ms var(--ease-out);
+      filter: brightness(.92);
+    }
+    .g-cell:active img { transform: scale(0.985); }
+    @media (hover: hover) and (pointer: fine) {
+      .g-cell:hover img { transform: scale(1.04); filter: brightness(1.04); }
+    }
+
+    /* ── Lightbox Modal ── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      background: rgba(17, 16, 9, .92);
+      opacity: 0; pointer-events: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+    .lightbox.open {
+      opacity: 1; pointer-events: auto;
+      transition-duration: 240ms;
+    }
+    .lightbox-inner {
+      position: relative; max-width: min(92vw, 960px); max-height: 85svh;
+      transform: scale(0.95); opacity: 0;
+      transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+    .lightbox.open .lightbox-inner {
+      transform: scale(1); opacity: 1;
+      transition-duration: 240ms;
+    }
+    .lightbox-img {
+      display: block; max-width: 100%; max-height: 80svh;
+      width: auto; height: auto; object-fit: contain;
+    }
+    .lightbox-caption {
+      margin-top: .9rem; text-align: center;
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(245,242,236,.55);
+    }
+    .lightbox-close {
+      position: fixed; top: 1.5rem; right: 1.8rem;
+      width: 44px; height: 44px; cursor: pointer;
+      display: grid; place-items: center;
+      font-size: 1.4rem; line-height: 1;
+      color: rgba(245,242,236,.75);
+      user-select: none; touch-action: manipulation;
+      transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .lightbox-close:active { transform: scale(0.92); }
+    @media (hover: hover) and (pointer: fine) {
+      .lightbox-close:hover { color: #f5f2ec; }
+    }
+
+    /* ══════════════════════════════════════
+       VISIT — contact/map dark section
+    ══════════════════════════════════════ */
+    #visit {
+      background: #1a1814; color: #f5f2ec;
+      padding: 7rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .visit-left {}
+    .visit-eyebrow { font-size: .63rem; letter-spacing: .25em; text-transform: uppercase; color: rgba(245,242,236,.3); margin-bottom: 2rem; }
+    .visit-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; font-style: italic;
+      line-height: 1.2; margin-bottom: 2.5rem;
+    }
+    .visit-detail { display: flex; gap: 1rem; margin-bottom: 1.8rem; align-items: flex-start; }
+    .vd-label { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(245,242,236,.3); min-width: 80px; margin-top: .05rem; }
+    .vd-val { font-size: .95rem; color: #f5f2ec; font-weight: 300; line-height: 1.6; }
+    .vd-val a { color: rgba(245,242,236,.7); transition: color 160ms var(--ease-out); }
+    .visit-cta {
+      display: inline-block; margin-top: 2rem;
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      border: 1px solid rgba(245,242,236,.25); color: #f5f2ec;
+      padding: .85rem 2rem;
+      user-select: none; touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .visit-cta:active { transform: scale(0.97); }
+    .visit-map-link {
+      color: inherit;
+      transition: color 160ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .vd-val a:hover { color: #f5f2ec; }
+      .visit-cta:hover { background: #f5f2ec; color: #1a1814; }
+      .visit-map-link:hover { color: rgba(245,242,236,.7); }
+    }
+    .visit-right {}
+    .visit-map {
+      width: 100%; aspect-ratio: 4/3; border: none;
+      filter: grayscale(.2) contrast(1.1);
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: #111009; color: rgba(245,242,236,.3);
+      padding: 2.5rem 3rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 300; letter-spacing: .1em; color: rgba(245,242,236,.6); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; transition: color 160ms var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) {
+      .footer-links a:hover { color: rgba(245,242,236,.7); }
+    }
+    .footer-copy { font-size: .62rem; letter-spacing: .1em; }
+
+    /* ══════════════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════════════ */
+    @keyframes up { to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes pulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+
+    /* ══════════════════════════════════════
+       MOBILE NAV DRAWER
+    ══════════════════════════════════════ */
+    .nav-drawer {
+      position: fixed; inset: 0; z-index: 190;
+      height: 100dvh;
+      background: #f5f2ec;
+      display: flex; flex-direction: column;
+      padding: calc(5.5rem + env(safe-area-inset-top)) 2rem calc(2rem + env(safe-area-inset-bottom));
+      gap: 0;
+      transform: translateX(100%);
+      transition: transform 360ms var(--ease-drawer);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .nav-drawer.open { transform: none; }
+    .nav-drawer a {
+      display: block;
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: rgba(26,24,20,.55);
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(26,24,20,.07);
+      touch-action: manipulation; user-select: none;
+      transition: color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .nav-drawer a:last-child { border-bottom: none; }
+    .nav-drawer a:active { color: #1a1814; transform: scale(0.99); }
+    .nav-drawer .drawer-reserve {
+      margin-top: 2rem;
+      display: block;
+      text-align: center;
+      border: 1px solid rgba(26,24,20,.25);
+      color: #1a1814;
+      padding: 1rem;
+      font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+      touch-action: manipulation; user-select: none;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .nav-drawer .drawer-reserve:active { background: #1a1814; color: #f5f2ec; transform: scale(0.97); }
+    /* hamburger X animation */
+    .nav-mob.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-mob.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-mob.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* ── Reduced Motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .hero-eyebrow, .hero-h1, .hero-sub {
+        transform: none;
+        transition: opacity 200ms ease;
+        animation: fadeIn 200ms ease forwards;
+      }
+      .reveal.v.d1, .reveal.v.d2, .reveal.v.d3 { transition-delay: 0ms; }
+      .hero-scroll-line { animation: none; opacity: .5; }
+      .mpanel.on { animation: fadeIn 180ms ease; }
+      .lightbox, .lightbox-inner { transition: opacity 180ms ease; transform: none; }
+      .nav-drawer { transition: transform 200ms ease; }
+    }
+
+    /* ══════════════════════════════════════
+       TABLET  ≤ 900px
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      /* Nav */
+      #nav { padding: 1.3rem 1.5rem; }
+      #nav.solid { padding: 1rem 1.5rem; }
+      .nav-links, .nav-reserve { display: none !important; }
+      .nav-mob { display: flex; padding: 8px; margin: -8px; } /* larger touch target */
+
+      /* Hero */
+      #hero { height: 100svh; }
+      .hero-h1 { font-size: clamp(3rem,10vw,5rem); }
+
+      /* Panels */
+      .panel { grid-template-columns: 1fr; min-height: auto; }
+      .panel.reverse { direction: ltr; }
+      .panel-img { min-height: 60vw; }
+      .panel-text { padding: 3rem 2rem; }
+      .panel-body { max-width: 100%; }
+
+      /* Cinematic */
+      .cinematic { height: 55vw; min-height: 260px; }
+      .cinematic-h2 { font-size: clamp(1.8rem,5vw,3.5rem); }
+
+      /* Intro */
+      #intro { padding: 5rem 1.8rem; }
+      .intro-quote { font-size: clamp(1.5rem,4vw,2.2rem); }
+
+      /* Menu */
+      #menu { padding: 5rem 1.5rem; }
+      .menu-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start; scrollbar-width: none; }
+      .menu-tabs::-webkit-scrollbar { display: none; }
+      .mtab { flex-shrink: 0; }
+
+      /* Gallery */
+      #gallery { padding-top: 4rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+      .g-cell.tall, .g-cell.wide { grid-column: auto; grid-row: auto; aspect-ratio: 1/1; }
+      .g-cell { aspect-ratio: 1/1; }
+
+      /* Visit */
+      #visit { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      .visit-map { aspect-ratio: 16/9; }
+
+      /* Footer */
+      footer { padding: 2rem 1.5rem; }
+    }
+
+    /* ══════════════════════════════════════
+       PHONE  ≤ 480px
+    ══════════════════════════════════════ */
+    @media (max-width: 480px) {
+      /* Nav */
+      #nav { padding: 1rem 1.2rem; }
+      #nav.solid { padding: .9rem 1.2rem; }
+      .nav-logo { font-size: 1.35rem; }
+
+      /* Hero */
+      #hero { height: 100svh; }
+      .hero-h1 { font-size: clamp(2.6rem,14vw,4rem); line-height: .95; }
+      .hero-eyebrow { font-size: .6rem; letter-spacing: .2em; }
+      .hero-sub { font-size: .68rem; margin-top: 1.4rem; }
+      .hero-scroll { display: none; } /* too cluttered on small screens */
+
+      /* Intro */
+      #intro { padding: 4rem 1.4rem; }
+      .intro-quote { font-size: 1.55rem; line-height: 1.5; }
+      .intro-body { font-size: .85rem; }
+
+      /* Panels */
+      .panel-img { min-height: 72vw; }
+      .panel-text { padding: 2.4rem 1.4rem; }
+      .panel-label { margin-bottom: 1.2rem; }
+      .panel-h2 { font-size: clamp(1.8rem,7vw,2.5rem); margin-bottom: 1.2rem; }
+      .panel-body { font-size: .84rem; line-height: 1.75; }
+      .panel-link { margin-top: 1.8rem; }
+
+      /* Cinematic */
+      .cinematic { height: 70vw; min-height: 240px; }
+      .cinematic-text { padding: 1rem; }
+      .cinematic-h2 { font-size: clamp(1.6rem,7vw,2.5rem); }
+      .cinematic-text .caps { margin-bottom: .8rem; }
+
+      /* Menu */
+      #menu { padding: 4rem 1.2rem; }
+      .menu-header { margin-bottom: 3rem; }
+      .menu-h2 { font-size: clamp(1.8rem,7vw,2.5rem); }
+      .mtab { padding: .8rem 1rem; font-size: .58rem; }
+      .mpanel { max-width: 100%; }
+      .mitem { grid-template-columns: 1fr auto; gap: .6rem; padding: 1.4rem 0; }
+      .mi-name { font-size: 1.15rem; }
+      .mi-desc { font-size: .8rem; }
+      .mi-price { font-size: 1rem; }
+
+      /* Gallery */
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+      .g-cell { aspect-ratio: 4/5; }
+      .gallery-header { padding: 0 1.2rem 3rem; }
+      .gallery-header h2 { font-size: clamp(1.6rem,7vw,2.2rem); }
+
+      /* Visit */
+      #visit { padding: 3.5rem 1.2rem; }
+      .visit-h2 { font-size: clamp(1.8rem,7vw,2.4rem); margin-bottom: 2rem; }
+      .visit-detail { gap: .7rem; margin-bottom: 1.4rem; }
+      .vd-label { font-size: .58rem; min-width: 68px; }
+      .vd-val { font-size: .88rem; }
+      .visit-cta { display: block; text-align: center; padding: 1rem; margin-top: 2rem; }
+      .visit-map { aspect-ratio: 4/3; }
+
+      /* Footer */
+      footer { flex-direction: column; text-align: center; gap: 1.2rem; padding: 2rem 1.2rem; }
+      .footer-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+
+      /* Ensure safe area on notched phones */
+      footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    }
+
+    /* ══════════════════════════════════════
+       VERY SMALL  ≤ 360px
+    ══════════════════════════════════════ */
+    @media (max-width: 360px) {
+      .hero-h1 { font-size: 2.4rem; }
+      .intro-quote { font-size: 1.35rem; }
+      .panel-h2 { font-size: 1.7rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .g-cell { aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Sapore</a>
+  <ul class="nav-links">
+    <li><a href="#intro">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:+251935955598" class="nav-reserve">Reserve</a>
+  <button type="button" class="nav-mob" id="navMob" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO — Sapore storefront ══ -->
+<section id="hero">
+  <div class="hero-img">
+    <img src="images/facade-sign.webp"
+         alt="Sapore Restaurant facade, Bole, Addis Ababa"/>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Addis Ababa · Zimbabwe Street, Bole</p>
+    <h1 class="hero-h1">Sapore<br/><em>Foods</em></h1>
+    <p class="hero-sub">Authentic Italian · Est. Addis Ababa</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══ INTRO QUOTE ══ -->
+<section id="intro">
+  <div class="intro-inner">
+    <p class="intro-eyebrow reveal">Alla Cucina Sapore Foods</p>
+    <p class="intro-quote reveal d1">
+      "Sapore — the Italian word for <em>flavour</em> — is our promise: that every dish carries the soul of Italy into the heart of Addis Ababa."
+    </p>
+    <div class="intro-rule"></div>
+    <p class="intro-body reveal d2">
+      On Zimbabwe Street in the vibrant Bole neighbourhood, we have built a place where homemade pasta, wood-fired pizza, and slow-braised Italian classics share a table with the warmth of Ethiopian hospitality. Open every day from early morning until evening — for a quick lunch, a long dinner, or anything in between.
+    </p>
+  </div>
+</section>
+
+<!-- ══ PANEL 1 — Lasagna (signature) ══ -->
+<div class="panel">
+  <div class="panel-img reveal">
+    <img src="images/lasagna-cast-iron.jpg"
+         alt="Sapore signature lasagna baked in cast iron"
+         loading="lazy" decoding="async"/>
+  </div>
+  <div class="panel-text">
+    <p class="panel-label reveal">Signature Dish</p>
+    <h2 class="panel-h2 reveal d1">The <em>Lasagna</em><br/>della Casa</h2>
+    <p class="panel-body reveal d2">
+      Layers of handmade egg pasta, slow-cooked beef ragù, silky béchamel, and melted mozzarella — baked to order in a cast-iron skillet. The dish that keeps our guests coming back, every single time.
+    </p>
+    <a href="#menu" class="panel-link reveal d3">See full menu →</a>
+  </div>
+</div>
+
+<!-- ══ PANEL 2 — Tagliatelle Alfredo (reversed, dark) ══ -->
+<div class="panel reverse dark">
+  <div class="panel-img reveal">
+    <img src="images/table-pasta-cocktails.jpg"
+         alt="Tagliatelle Alfredo with drinks at Sapore Restaurant"
+         loading="lazy" decoding="async"/>
+  </div>
+  <div class="panel-text">
+    <p class="panel-label reveal">Handmade Pasta</p>
+    <h2 class="panel-h2 reveal d1">Tagliatelle<br/><em>Alfredo</em></h2>
+    <p class="panel-body reveal d2">
+      Wide ribbons of fresh egg tagliatelle tossed in a classic cream and parmesan Alfredo sauce. Finished tableside and served with fresh herbs. Simple. Honest. Unforgettable.
+    </p>
+    <a href="#menu" class="panel-link reveal d3">Explore pasta →</a>
+  </div>
+</div>
+
+<!-- ══ CINEMATIC — Ragù pasta ══ -->
+<div class="cinematic reveal">
+  <img src="images/tagliatelle-ragu.webp"
+       alt="Tagliatelle al ragù at Sapore, Addis Ababa"
+       loading="lazy" decoding="async"/>
+  <div class="cinematic-overlay"></div>
+  <div class="cinematic-text reveal d1">
+    <span class="caps">Pasta · Tradition · Soul</span>
+    <h2 class="cinematic-h2">Every ribbon tells<br/>a story of Italy</h2>
+  </div>
+</div>
+
+<!-- ══ PANEL 3 — Pizza ══ -->
+<div class="panel">
+  <div class="panel-img reveal">
+    <img src="images/quattro-pizza.jpg"
+         alt="Quattro pizza at Sapore Restaurant Addis Ababa"
+         loading="lazy" decoding="async"/>
+  </div>
+  <div class="panel-text">
+    <p class="panel-label reveal">From the Oven</p>
+    <h2 class="panel-h2 reveal d1">La <em>Pizza</em><br/>di Sapore</h2>
+    <p class="panel-body reveal d2">
+      Our dough rests overnight, fired to order — golden-edged, with the perfect char. From a classic Margherita to the show-stopping Quattro Stagioni, each pizza is a composition of seasonal ingredients and Italian craft.
+    </p>
+    <a href="#menu" class="panel-link reveal d3">See all pizzas →</a>
+  </div>
+</div>
+
+<!-- ══ PANEL 4 — Interior, reversed ══ -->
+<div class="panel reverse">
+  <div class="panel-img reveal">
+    <img src="images/dining-room.webp"
+         alt="Sapore Restaurant interior dining room, Bole Addis Ababa"
+         loading="lazy" decoding="async"/>
+  </div>
+  <div class="panel-text">
+    <p class="panel-label reveal">The Space</p>
+    <h2 class="panel-h2 reveal d1">A <em>Trattoria</em><br/>in Bole</h2>
+    <p class="panel-body reveal d2">
+      Light-filled, warm, and unpretentious — our dining room is the right setting for a business lunch, a family meal, or a long evening with friends. Expat-friendly, locally loved, always welcoming.
+    </p>
+    <a href="#visit" class="panel-link reveal d3">Plan your visit →</a>
+  </div>
+</div>
+
+<!-- ══ CINEMATIC 2 — Steak plate ══ -->
+<div class="cinematic">
+  <img src="images/grilled-beef-pasta.jpg"
+       alt="Grilled beef with pasta and vegetables at Sapore"
+       loading="lazy" decoding="async"/>
+  <div class="cinematic-overlay"></div>
+  <div class="cinematic-text reveal">
+    <span class="caps">Mains · Grill · Italian</span>
+    <h2 class="cinematic-h2">Beyond pasta —<br/><em>fire and flavour</em></h2>
+  </div>
+</div>
+
+<!-- ══ MENU ══ -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="caps">Lunch &amp; Dinner</span>
+    <h2 class="menu-h2">The <em>Menu</em></h2>
+    <div class="menu-rule"></div>
+  </div>
+
+  <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+    <button type="button" class="mtab on" role="tab" aria-selected="true" aria-controls="t-starters" data-t="starters">Starters</button>
+    <button type="button" class="mtab" role="tab" aria-selected="false" aria-controls="t-pasta" data-t="pasta">Pasta</button>
+    <button type="button" class="mtab" role="tab" aria-selected="false" aria-controls="t-pizza" data-t="pizza">Pizza</button>
+    <button type="button" class="mtab" role="tab" aria-selected="false" aria-controls="t-mains" data-t="mains">Mains</button>
+    <button type="button" class="mtab" role="tab" aria-selected="false" aria-controls="t-desserts" data-t="desserts">Desserts</button>
+  </div>
+
+  <!-- Starters -->
+  <div class="mpanel on" id="t-starters">
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Bruschetta al Pomodoro</div><div class="mi-desc">Toasted sourdough, crushed cherry tomatoes, fresh basil, extra-virgin olive oil.</div></div><div class="mi-price">ETB 220</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Insalata di Cesare</div><div class="mi-desc">Romaine, parmesan shavings, house Caesar dressing, herb croutons.</div></div><div class="mi-price">ETB 280</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Antipasto Misto</div><div class="mi-desc">Cured meats, olives, marinated vegetables, fresh mozzarella.</div></div><div class="mi-price">ETB 420</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Caprese</div><div class="mi-desc">Buffalo mozzarella, heirloom tomatoes, fresh basil, aged balsamic.</div></div><div class="mi-price">ETB 300</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Chicken Salad</div><div class="mi-desc">Grilled chicken breast, mixed greens, tomato, cucumber, lemon vinaigrette.</div></div><div class="mi-price">ETB 320</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name"><em>Zuppa del Giorno</em></div><div class="mi-desc">Chef's daily soup — ask your server for today's selection.</div><span class="mi-tag">Daily</span></div><div class="mi-price">ETB 200</div></div>
+  </div>
+
+  <!-- Pasta -->
+  <div class="mpanel" id="t-pasta">
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Lasagna della Casa</div><div class="mi-desc">Handmade pasta, slow beef ragù, béchamel, mozzarella. Baked in cast iron.</div><span class="mi-tag">Signature</span></div><div class="mi-price">ETB 450</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Lasagna Vegana</div><div class="mi-desc">Roasted aubergine &amp; courgette, rich tomato sauce, dairy-free béchamel.</div><span class="mi-tag">Vegan</span></div><div class="mi-price">ETB 390</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Tagliatelle Alfredo</div><div class="mi-desc">Handmade egg tagliatelle, classic cream and parmesan Alfredo sauce.</div></div><div class="mi-price">ETB 420</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Tagliatelle al Ragù</div><div class="mi-desc">12-hour beef &amp; pork ragù, fresh pecorino.</div></div><div class="mi-price">ETB 440</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Pesto Pasta with Fish</div><div class="mi-desc">Linguine, house-made basil pesto, grilled Nile perch, pine nuts.</div></div><div class="mi-price">ETB 480</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Spaghetti al Pomodoro</div><div class="mi-desc">Bronze-die spaghetti, San Marzano tomatoes, basil, olive oil.</div><span class="mi-tag">Vegetarian</span></div><div class="mi-price">ETB 360</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name"><em>Pasta Piccola</em></div><div class="mi-desc">Half-portion of any pasta — for lighter appetites.</div></div><div class="mi-price">ETB 260</div></div>
+  </div>
+
+  <!-- Pizza -->
+  <div class="mpanel" id="t-pizza">
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Margherita</div><div class="mi-desc">San Marzano tomato, fior di latte mozzarella, fresh basil.</div><span class="mi-tag">Classic</span></div><div class="mi-price">ETB 380</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Quattro Stagioni</div><div class="mi-desc">Ham, artichokes, mushrooms, olives, mozzarella, tomato.</div></div><div class="mi-price">ETB 480</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Quattro Formaggi</div><div class="mi-desc">Mozzarella, gorgonzola, pecorino, parmesan.</div></div><div class="mi-price">ETB 500</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Diavola</div><div class="mi-desc">Spicy salami, mozzarella, tomato, fresh chilli, black olives.</div><span class="mi-tag">Spicy</span></div><div class="mi-price">ETB 470</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Prosciutto e Funghi</div><div class="mi-desc">Prosciutto crudo, wild mushrooms, mozzarella, truffle oil.</div></div><div class="mi-price">ETB 490</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Pizza Vegetariana</div><div class="mi-desc">Grilled courgette, peppers, aubergine, sun-dried tomatoes, mozzarella.</div><span class="mi-tag">Vegetarian</span></div><div class="mi-price">ETB 420</div></div>
+  </div>
+
+  <!-- Mains -->
+  <div class="mpanel" id="t-mains">
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Mammamia Burger</div><div class="mi-desc">200g beef patty, smoked cheese, caramelised onion, house sauce, brioche bun. With fries.</div><span class="mi-tag">House Favourite</span></div><div class="mi-price">ETB 520</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Pollo alla Griglia</div><div class="mi-desc">Marinated grilled chicken, rosemary, lemon, seasonal vegetables.</div></div><div class="mi-price">ETB 480</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Bistecca</div><div class="mi-desc">200g beef sirloin, herb butter, roasted potatoes, green salad.</div></div><div class="mi-price">ETB 680</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Cotoletta Milanese</div><div class="mi-desc">Breaded chicken escalope, lemon, rocket, parmesan shavings.</div></div><div class="mi-price">ETB 490</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name"><em>Pesce del Giorno</em></div><div class="mi-desc">Grilled Nile perch, garlic butter, capers, lemon, herbs.</div><span class="mi-tag">Daily</span></div><div class="mi-price">ETB 540</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Melanzane Parmigiana</div><div class="mi-desc">Baked aubergine, tomato sauce, parmesan, basil.</div><span class="mi-tag">Vegetarian</span></div><div class="mi-price">ETB 400</div></div>
+  </div>
+
+  <!-- Desserts -->
+  <div class="mpanel" id="t-desserts">
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Tiramisù</div><div class="mi-desc">Espresso-soaked savoiardi, mascarpone cream, cocoa.</div><span class="mi-tag">Signature</span></div><div class="mi-price">ETB 280</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Panna Cotta</div><div class="mi-desc">Silky vanilla panna cotta, fresh berry coulis.</div></div><div class="mi-price">ETB 250</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name">Torta al Cioccolato</div><div class="mi-desc">Warm dark chocolate fondant, vanilla gelato, hazelnuts.</div></div><div class="mi-price">ETB 290</div></div>
+    <div class="mitem"><div class="mi-left"><div class="mi-name"><em>Gelato del Giorno</em></div><div class="mi-desc">Two scoops of house-made gelato — ask for today's flavours.</div></div><div class="mi-price">ETB 200</div></div>
+  </div>
+
+  <p style="text-align:center;margin-top:3.5rem;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:#9c9080;">Prices in Ethiopian Birr (ETB) · Menu subject to seasonal change</p>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="caps">From the kitchen &amp; table</span>
+    <h2>A taste of <em>Sapore</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <button type="button" class="g-cell reveal"><img src="images/lasagna-cast-iron.jpg" alt="Lasagna baked in cast iron" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d1"><img src="images/tagliatelle-ragu.webp" alt="Tagliatelle al ragù" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d2"><img src="images/dining-room.webp" alt="Sapore Restaurant dining room" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal"><img src="images/quattro-pizza.jpg" alt="Quattro pizza" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d1"><img src="images/triple-slider-tower.jpg" alt="Triple slider tower" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d2"><img src="images/chicken-tagliatelle.webp" alt="Chicken and tagliatelle plate" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal"><img src="images/grilled-beef-pasta.jpg" alt="Grilled beef with pasta" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d1"><img src="images/table-pasta-cocktails.jpg" alt="Table with pasta and cocktails" loading="lazy" decoding="async"/></button>
+    <button type="button" class="g-cell reveal d2"><img src="images/facade-sign.webp" alt="Sapore restaurant facade sign" loading="lazy" decoding="async"/></button>
+  </div>
+</section>
+
+<!-- ══ VISIT ══ -->
+<section id="visit">
+  <div class="visit-left">
+    <p class="visit-eyebrow reveal">Come &amp; See Us</p>
+    <h2 class="visit-h2 reveal d1">Plan Your<br/><em>Visit</em></h2>
+    <div class="visit-detail reveal d2">
+      <span class="vd-label">Address</span>
+      <span class="vd-val">Zimbabwe Street, Bole<br/>Addis Ababa, Ethiopia</span>
+    </div>
+    <div class="visit-detail reveal d2">
+      <span class="vd-label">Hours</span>
+      <span class="vd-val">Monday – Sunday<br/>07:30 – 21:00</span>
+    </div>
+    <div class="visit-detail reveal d2">
+      <span class="vd-label">Phone</span>
+      <span class="vd-val"><a href="tel:+251935955598">+251 93 595 5598</a></span>
+    </div>
+    <div class="visit-detail reveal d2">
+      <span class="vd-label">Reserve</span>
+      <span class="vd-val">Recommended for dinner<br/>and weekends</span>
+    </div>
+    <a href="tel:+251935955598" class="visit-cta reveal d3">Call to Reserve</a>
+  </div>
+  <div class="visit-right reveal d1">
+    <iframe class="visit-map"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.8040524745887!2d38.78031929999999!3d8.9901707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b857383d8db3b%3A0x71c62f42ce8ff2db!2sSapore%20Restaurant!5e0!3m2!1sen!2set!4v1723808000000!5m2!1sen!2set"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Sapore Restaurant — Google Maps">
+    </iframe>
+    <p style="margin-top:1.5rem;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,242,236,.25);">
+      <a href="https://www.google.com/maps/place/Sapore+Restaurant/@8.9901707,38.7828996,17z" target="_blank" rel="noopener" class="visit-map-link">Open in Google Maps →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Sapore</div>
+  <div class="footer-links">
+    <a href="#intro">Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <p class="footer-copy">© 2026 Sapore Restaurant · Addis Ababa</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" inert>
+  <button type="button" class="lightbox-close" aria-label="Close image">×</button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" src="" alt=""/>
+    <p class="lightbox-caption"></p>
+  </div>
+</div>
+
+<script>
+  /* Nav becomes solid on scroll */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 80);
+  }, { passive: true });
+
+  /* Reveal on scroll */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* Menu tabs */
+  const tabs = Array.from(document.querySelectorAll('.mtab'));
+  function activateTab(btn) {
+    tabs.forEach(b => {
+      const active = b === btn;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.mpanel').forEach(p => p.classList.remove('on'));
+    document.getElementById('t-' + btn.dataset.t).classList.add('on');
+  }
+  tabs.forEach((btn, i) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        activateTab(next);
+      }
+    });
+  });
+
+  /* Gallery lightbox */
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('.lightbox-img');
+    const lbCap = lb.querySelector('.lightbox-caption');
+    const lbClose = lb.querySelector('.lightbox-close');
+    let lastTrigger = null;
+
+    function openLightbox(cell) {
+      const img = cell.querySelector('img');
+      lastTrigger = cell;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = img.alt;
+      lb.removeAttribute('inert');
+      lb.setAttribute('aria-hidden', 'false');
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      if (!lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      lb.setAttribute('inert', '');
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    document.querySelectorAll('.g-cell').forEach(cell => {
+      cell.addEventListener('click', () => openLightbox(cell));
+    });
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  })();
+
+  /* ── Mobile nav drawer ── */
+  (function () {
+    const btn = document.getElementById('navMob');
+    const drawer = document.createElement('div');
+    drawer.className = 'nav-drawer';
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
+    drawer.innerHTML = `
+      <a href="#intro"  class="drawer-link">Story</a>
+      <a href="#menu"   class="drawer-link">Menu</a>
+      <a href="#gallery" class="drawer-link">Gallery</a>
+      <a href="#visit"  class="drawer-link">Visit</a>
+      <a href="tel:+251935955598" class="drawer-reserve">Reserve a Table</a>
+    `;
+    document.body.appendChild(drawer);
+
+    let open = false;
+    function toggle(force) {
+      open = (force !== undefined) ? force : !open;
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.classList.toggle('open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) drawer.removeAttribute('inert');
+      else drawer.setAttribute('inert', '');
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    btn.addEventListener('click', () => toggle());
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggle(false));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && open) toggle(false);
+    });
+    document.addEventListener('touchstart', e => {
+      if (open && !drawer.contains(e.target) && !btn.contains(e.target)) toggle(false);
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
